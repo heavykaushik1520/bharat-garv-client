@@ -1,7 +1,10 @@
-# Bharat Garv — Apache SPA rewrite for site root
+# Bharat Garv — Apache SPA rewrite for /bharat-garv/
 <IfModule mod_rewrite.c>
   RewriteEngine On
-  RewriteBase /
+  RewriteBase /bharat-garv/
+
+  # Don't rewrite the entry file itself
+  RewriteRule ^index\.html$ - [L]
 
   # Pass through existing files and directories
   RewriteCond %{REQUEST_FILENAME} -f [OR]
@@ -9,7 +12,7 @@
   RewriteRule ^ - [L]
 
   # Client-side routes → index.html
-  RewriteRule ^ index.html [L]
+  RewriteRule . /bharat-garv/index.html [L]
 </IfModule>
 
 # Optional: prevent directory listing

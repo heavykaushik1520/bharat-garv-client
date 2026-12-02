@@ -1,0 +1,63 @@
+# Builds the Vite app and deploys `dist/` to Domainz/cPanel over FTP.
+# Also uploads a build artifact you can download if you prefer manual upload.
+#
+# Required GitHub repository secrets (Settings → Secrets and variables → Actions):
+#   FTP_SERVER      e.g. ftp.kalakary.com  (or your Domainz FTP host)
+#   FTP_USERNAME    cPanel / FTP username
+#   FTP_PASSWORD    FTP password
+#   FTP_SERVER_DIR  e.g. /public_html/bharat-garv/
+#
+# Optional repository variables (Settings → Variables):
+#   VITE_API_URL      default https://kalakary.com/bg-api/api
+#   VITE_ASSETS_URL   default https://kalakary.com/bg-api
+
+name: Deploy to cPanel
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: cpanel-deploy
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+        env:
+          VITE_API_URL: ${{ vars.VITE_API_URL != '' && vars.VITE_API_URL || 'https://kalakary.com/bg-api/api' }}
+          VITE_ASSETS_URL: ${{ vars.VITE_ASSETS_URL != '' && vars.VITE_ASSETS_URL || 'https://kalakary.com/bg-api' }}
+
+      - name: Upload dist artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: bharat-garv-dist
+          path: dist
+          retention-days: 14
+
+      - name: Deploy via FTP
+        if: ${{ secrets.FTP_SERVER != '' && secrets.FTP_USERNAME != '' && secrets.FTP_PASSWORD != '' }}
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: ./dist/
+          server-dir: /public_html/bharat-garv/
+          dangerous-clean-slate: false

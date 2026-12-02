@@ -1,0 +1,53 @@
+# Builds production assets and commits `dist/` so cPanel Git Version Control
+# can deploy with `.cpanel.yml` (Domainz does not run `npm build` for you).
+#
+# After this workflow finishes, in cPanel:
+#   Git Version Control → Manage → Update from Remote → Deploy HEAD Commit
+
+name: Build dist for cPanel Git
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'dist/**'
+      - '**.md'
+  workflow_dispatch:
+
+concurrency:
+  group: build-dist
+  cancel-in-progress: true
+
+jobs:
+  build-and-commit-dist:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+        env:
+          VITE_API_URL: ${{ vars.VITE_API_URL || 'https://kalakary.com/bg-api/api' }}
+          VITE_ASSETS_URL: ${{ vars.VITE_ASSETS_URL || 'https://kalakary.com/bg-api' }}
+
+      - name: Commit dist for cPanel
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: 'chore: update production dist for cPanel deploy [skip ci]'
+          file_pattern: dist
+          commit_user_name: github-actions[bot]
+          commit_user_email: github-actions[bot]@users.noreply.github.com
