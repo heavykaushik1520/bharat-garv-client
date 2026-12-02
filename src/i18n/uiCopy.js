@@ -3,7 +3,7 @@ export const UI_COPY = {
     navHome: 'Home',
     navCompetition: 'Competition',
     navFaq: 'FAQ',
-    navContact: "Let's Connect",
+    navContact: 'Contact Us',
     programLoading: 'Loading program…',
     programEmptyTitle: 'Program not ready',
     programEmptyBody: 'This program has no active sections yet.',
