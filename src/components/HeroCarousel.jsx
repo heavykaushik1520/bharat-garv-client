@@ -209,7 +209,7 @@ function HeroCarousel() {
               {slide.heading && active && (
                 <figcaption
                   key={`${slide.id}-${langKey}-${animKey}`}
-                  className="absolute inset-0 flex items-center justify-center px-5 pt-20 pb-36 text-center sm:px-8 sm:pt-24 sm:pb-40 md:px-12 md:pb-44"
+                  className="absolute inset-0 flex items-center justify-center px-5 pt-28 pb-28 text-center sm:px-8 sm:pt-32 sm:pb-32 md:px-12"
                 >
                   <div
                     className={[

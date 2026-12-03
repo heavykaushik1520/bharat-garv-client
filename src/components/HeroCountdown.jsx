@@ -9,31 +9,28 @@ import {
 
 const LABELS = {
   en: {
-    closes: 'Closes 31 December 2026',
-    remaining: 'Remaining Time',
-    days: 'Days',
-    hours: 'Hrs',
-    minutes: 'Mins',
-    seconds: 'Secs',
-    participate: 'Participate Now',
+    closes: 'Ends 31 Dec',
+    days: 'D',
+    hours: 'H',
+    minutes: 'M',
+    seconds: 'S',
+    participate: 'Participate',
   },
   hi: {
-    closes: 'समाप्ति 31 दिसंबर 2026',
-    remaining: 'शेष समय',
-    days: 'दिन',
+    closes: 'समाप्ति 31 दिसं',
+    days: 'दि',
     hours: 'घं',
     minutes: 'मि',
     seconds: 'से',
-    participate: 'अभी भाग लें',
+    participate: 'भाग लें',
   },
   mr: {
-    closes: 'समाप्ती ३१ डिसेंबर २०२६',
-    remaining: 'उरलेला वेळ',
-    days: 'दिवस',
-    hours: 'तास',
+    closes: 'समाप्ती ३१ डिसें',
+    days: 'दि',
+    hours: 'ता',
     minutes: 'मि',
     seconds: 'से',
-    participate: 'आता सहभागी व्हा',
+    participate: 'सहभागी व्हा',
   },
 }
 
@@ -42,9 +39,7 @@ function Unit({ value, label, digits = 2 }) {
 
   return (
     <div className="hero-timer__unit">
-      <div className="hero-timer__card">
-        <span className="hero-timer__value">{display}</span>
-      </div>
+      <span className="hero-timer__value">{display}</span>
       <span className="hero-timer__label">{label}</span>
     </div>
   )
@@ -89,15 +84,14 @@ function HeroCountdown() {
 
   if (remaining.ended) return null
 
-  const ariaLabel = `${remaining.days} ${labels.days}, ${remaining.hours} ${labels.hours}, ${remaining.minutes} ${labels.minutes}, ${remaining.seconds} ${labels.seconds}`
+  const ariaLabel = `${labels.closes}. ${remaining.days}d ${remaining.hours}h ${remaining.minutes}m ${remaining.seconds}s`
 
   return (
-    <div className="hero-timer">
-      <div className="hero-timer__meta">
-        <p className="hero-timer__closes">{labels.closes}</p>
-        <p className="hero-timer__remaining">{labels.remaining}</p>
-      </div>
-      <div className="hero-timer__track" role="timer" aria-live="polite" aria-label={ariaLabel}>
+    <div className="hero-timer" role="timer" aria-live="polite" aria-label={ariaLabel}>
+      <span className="hero-timer__dot" aria-hidden="true" />
+      <p className="hero-timer__closes">{labels.closes}</p>
+
+      <div className="hero-timer__track">
         {units.map((unit, index) => (
           <div key={unit.key} className="hero-timer__group">
             {index > 0 ? <Separator /> : null}
@@ -105,6 +99,7 @@ function HeroCountdown() {
           </div>
         ))}
       </div>
+
       <Link to="/competition#participate" className="hero-timer__cta">
         {labels.participate}
       </Link>
