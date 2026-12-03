@@ -1,9 +1,9 @@
 ---
 deployment:
   tasks:
-    # Copies the Vite production build into public_html/bharat-garv
-    # Clone this repo OUTSIDE public_html in cPanel Git Version Control,
+    # Copies the Vite production build into the bharatgarv.com document root
+    # Clone this repo OUTSIDE the web root in cPanel Git Version Control,
     # then use Update from Remote → Deploy HEAD Commit.
-    - export DEPLOYPATH=$HOME/public_html/bharat-garv
+    - export DEPLOYPATH=$HOME/bharatgarv.com
     - /bin/mkdir -p $DEPLOYPATH
     - /bin/cp -Rf dist/. $DEPLOYPATH/

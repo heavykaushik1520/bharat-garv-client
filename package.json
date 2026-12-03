@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview --base /bharat-garv/",
+    "preview": "vite preview",
     "build:check": "vite build"
   },
   "dependencies": {
