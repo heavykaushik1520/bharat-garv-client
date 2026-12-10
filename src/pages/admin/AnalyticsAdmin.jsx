@@ -1,6 +1,9 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { getAdminAnalyticsDashboard } from '../../api/client'
+import {
+  downloadAdminAnalyticsSchoolsExport,
+  getAdminAnalyticsDashboard,
+} from '../../api/client'
 import { PageLoader } from '../../components/Loader'
 import { useToast } from '../../context/ToastContext'
 
@@ -11,6 +14,7 @@ function AnalyticsAdmin() {
   const { showSuccess, showError } = useToast()
   const [loading, setLoading] = useState(true)
   const [refreshing, setRefreshing] = useState(false)
+  const [exportingExcel, setExportingExcel] = useState(false)
   const [programId, setProgramId] = useState('')
   const [schoolSearchInput, setSchoolSearchInput] = useState('')
   const [schoolSearch, setSchoolSearch] = useState('')
@@ -99,6 +103,28 @@ function AnalyticsAdmin() {
     setSchoolSearchInput('')
     setSchoolSearch('')
     setSchoolPage(1)
+  }
+
+  const handleDownloadSchoolsExcel = async () => {
+    if (exportingExcel) return
+    setExportingExcel(true)
+    try {
+      const result = await downloadAdminAnalyticsSchoolsExport({
+        programId: programId || undefined,
+        search: schoolSearch,
+        sort: schoolSort,
+      })
+      showSuccess(
+        'Excel downloaded',
+        result.rowCount != null
+          ? `Exported ${result.rowCount} participating schools.`
+          : 'School participation report downloaded.'
+      )
+    } catch (error) {
+      showError('Export failed', error.message || 'Could not download Excel report.')
+    } finally {
+      setExportingExcel(false)
+    }
   }
 
   return (
@@ -351,6 +377,14 @@ function AnalyticsAdmin() {
                     Clear
                   </button>
                 )}
+                <button
+                  type="button"
+                  onClick={handleDownloadSchoolsExcel}
+                  disabled={exportingExcel || loading}
+                  className="inline-flex items-center justify-center gap-1.5 rounded-full border border-brand/30 bg-brand/5 px-4 py-2.5 text-sm font-semibold text-brand-deep transition hover:border-brand/50 hover:bg-brand/10 disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                  {exportingExcel ? 'Exporting…' : 'Download Excel'}
+                </button>
               </form>
             </div>
 
@@ -359,10 +393,10 @@ function AnalyticsAdmin() {
                 <thead>
                   <tr className="border-b border-line text-xs uppercase tracking-[0.12em] text-muted">
                     <th className="px-2 py-3 font-semibold">School</th>
-                    <th className="px-2 py-3 font-semibold">Participants</th>
+                    <th className="px-2 py-3 font-semibold">Total Students</th>
                     <th className="px-2 py-3 font-semibold">Registered</th>
+                    <th className="px-2 py-3 font-semibold">Participants</th>
                     <th className="px-2 py-3 font-semibold">Accuracy</th>
-                    <th className="px-2 py-3 text-right font-semibold">Answers</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -378,14 +412,12 @@ function AnalyticsAdmin() {
                   {schoolWise.map((row) => (
                     <tr key={row.schoolId} className="border-b border-line/80 last:border-0">
                       <td className="px-2 py-3.5 font-medium text-ink">{row.schoolName}</td>
+                      <td className="px-2 py-3.5 text-muted">{row.totalStudents ?? 0}</td>
+                      <td className="px-2 py-3.5 text-muted">{row.registeredStudents}</td>
                       <td className="px-2 py-3.5 font-semibold text-brand-deep">
                         {row.studentParticipants}
                       </td>
-                      <td className="px-2 py-3.5 text-muted">{row.registeredStudents}</td>
                       <td className="px-2 py-3.5 text-ink">{row.correctAnswerPercentage}%</td>
-                      <td className="px-2 py-3.5 text-right text-muted">
-                        {row.correctAnswers}/{row.totalAnswers}
-                      </td>
                     </tr>
                   ))}
                 </tbody>

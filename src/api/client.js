@@ -352,6 +352,74 @@ export function getAdminAnalyticsSchools({
   return request(`/admin/analytics/schools?${params.toString()}`)
 }
 
+export async function downloadAdminAnalyticsSchoolsExport({
+  programId,
+  search = '',
+  sort = 'participants_desc',
+} = {}) {
+  const params = new URLSearchParams({
+    search,
+    sort,
+  })
+  if (programId) params.set('programId', String(programId))
+
+  const token = getStoredAdminToken()
+  const response = await fetch(
+    `${API_BASE}/admin/analytics/schools/export?${params.toString()}`,
+    {
+      method: 'GET',
+      headers: token ? { Authorization: `Bearer ${token}` } : {},
+    }
+  )
+
+  if (!response.ok) {
+    let payload = null
+    try {
+      payload = await response.json()
+    } catch {
+      payload = null
+    }
+    if (response.status === 401) {
+      clearAdminSessionStorage()
+      onAdminUnauthorized?.()
+    }
+    const error = new Error(payload?.message || 'Could not download Excel report')
+    error.status = response.status
+    error.errors = payload?.errors || []
+    throw error
+  }
+
+  const blob = await response.blob()
+  if (!blob || blob.size === 0) {
+    throw new Error('Export file was empty. Please try again.')
+  }
+
+  const filename =
+    parseContentDispositionFilename(response.headers.get('Content-Disposition')) ||
+    'bharat-garv-school-participation.xlsx'
+  const rowCountHeader = response.headers.get('X-Export-Row-Count')
+  const rowCount = rowCountHeader ? Number(rowCountHeader) : null
+
+  const objectUrl = URL.createObjectURL(blob)
+  try {
+    const anchor = document.createElement('a')
+    anchor.href = objectUrl
+    anchor.download = filename
+    anchor.rel = 'noopener'
+    document.body.appendChild(anchor)
+    anchor.click()
+    anchor.remove()
+  } finally {
+    window.setTimeout(() => URL.revokeObjectURL(objectUrl), 1000)
+  }
+
+  return {
+    filename,
+    rowCount: Number.isFinite(rowCount) ? rowCount : null,
+    size: blob.size,
+  }
+}
+
 export function getAdminAnalyticsClasses({ programId } = {}) {
   const params = new URLSearchParams()
   if (programId) params.set('programId', String(programId))
