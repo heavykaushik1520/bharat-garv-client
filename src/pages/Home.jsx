@@ -1,5 +1,4 @@
 import AboutBharatGarv from '../components/AboutBharatGarv'
-import ContactSection from '../components/ContactSection'
 import HeroCarousel from '../components/HeroCarousel'
 import ImageStrip from '../components/ImageStrip'
 import PartnersSection from '../components/PartnersSection'
@@ -11,7 +10,6 @@ function Home() {
       <AboutBharatGarv />
       <ImageStrip />
       <PartnersSection />
-      <ContactSection />
     </div>
   )
 }
