@@ -603,6 +603,74 @@ export function getAdminStudents({
   return request(`/admin/students?${params.toString()}`)
 }
 
+export async function downloadAdminStudentListExport({
+  list = 'registered',
+  format = 'xlsx',
+} = {}) {
+  const safeList = list === 'participated' ? 'participated' : 'registered'
+  const safeFormat = format === 'csv' ? 'csv' : 'xlsx'
+  const params = new URLSearchParams({
+    list: safeList,
+    format: safeFormat,
+  })
+  const token = getStoredAdminToken()
+  const response = await fetch(`${API_BASE}/admin/students/list-export?${params.toString()}`, {
+    method: 'GET',
+    headers: token ? { Authorization: `Bearer ${token}` } : {},
+  })
+
+  if (!response.ok) {
+    let payload = null
+    try {
+      payload = await response.json()
+    } catch {
+      payload = null
+    }
+
+    if (response.status === 401) {
+      clearAdminSessionStorage()
+      onAdminUnauthorized?.()
+    }
+
+    const error = new Error(payload?.message || 'Could not download student list file')
+    error.status = response.status
+    error.errors = payload?.errors || []
+    throw error
+  }
+
+  const blob = await response.blob()
+  if (!blob || blob.size === 0) {
+    throw new Error('Student list file was empty. Please try again.')
+  }
+
+  const fallbackName = `bharat-garv-${safeList}-students.${safeFormat}`
+  const filename =
+    parseContentDispositionFilename(response.headers.get('Content-Disposition')) || fallbackName
+  const rowCountHeader = response.headers.get('X-Export-Row-Count')
+  const rowCount = rowCountHeader ? Number(rowCountHeader) : null
+
+  const objectUrl = URL.createObjectURL(blob)
+  try {
+    const anchor = document.createElement('a')
+    anchor.href = objectUrl
+    anchor.download = filename
+    anchor.rel = 'noopener'
+    document.body.appendChild(anchor)
+    anchor.click()
+    anchor.remove()
+  } finally {
+    window.setTimeout(() => URL.revokeObjectURL(objectUrl), 1000)
+  }
+
+  return {
+    filename,
+    rowCount: Number.isFinite(rowCount) ? rowCount : null,
+    size: blob.size,
+    list: safeList,
+    format: safeFormat,
+  }
+}
+
 export async function downloadAdminStudentsExport({
   search = '',
   schoolId = '',

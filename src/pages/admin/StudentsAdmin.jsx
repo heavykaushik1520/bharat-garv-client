@@ -9,6 +9,7 @@ import {
 } from '../../api/client'
 import { InlineLoader, PageLoader } from '../../components/Loader'
 import SchoolCombobox from '../../components/SchoolCombobox'
+import StudentListExportModal from '../../components/StudentListExportModal'
 import { STANDARDS } from '../../constants/standards'
 import { useToast } from '../../context/ToastContext'
 
@@ -63,6 +64,7 @@ function StudentsAdmin() {
   const [exportOpen, setExportOpen] = useState(false)
   const [exportFormat, setExportFormat] = useState('csv')
   const [exporting, setExporting] = useState(false)
+  const [listExportOpen, setListExportOpen] = useState(false)
 
   const searchSchoolsForFilter = useCallback(
     ({ search: schoolSearch, limit: schoolLimit }) =>
@@ -267,6 +269,16 @@ function StudentsAdmin() {
           <span className="rounded-full bg-neutral-100 px-3 py-1.5 font-medium text-muted">
             Inactive {summary.inactive}
           </span>
+          <button
+            type="button"
+            onClick={() => setListExportOpen(true)}
+            disabled={loading || exporting}
+            title="Download registered or participated students as Excel or CSV"
+            className="inline-flex items-center gap-2 rounded-full border border-brand/30 bg-brand/5 px-4 py-2 font-semibold text-brand-deep shadow-[0_1px_2px_rgba(17,24,39,0.04)] transition hover:border-brand/50 hover:bg-brand/10 disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            <DownloadIcon />
+            Student lists
+          </button>
           <button
             type="button"
             onClick={openExportModal}
@@ -737,6 +749,8 @@ function StudentsAdmin() {
           </div>
         </Modal>
       )}
+
+      <StudentListExportModal open={listExportOpen} onClose={() => setListExportOpen(false)} />
     </div>
   )
 }

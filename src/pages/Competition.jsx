@@ -30,7 +30,7 @@ const CONTENT = {
       title: 'Ancient Wonders of Mumbai Competition',
       subtitle: 'Discover Mumbai. Learn Its Stories. Take the Challenge.',
       paragraphs: [
-        'On the occasion of World Heritage Week, this special quiz competition is being organised exclusively for students of Standards 5 to 9 in Brihanmumbai Municipal Corporation (BMC) schools. Join us as we explore the rich history of Mumbai and discover the stories behind its heritage. The last date to participate is 31 December 2026.',
+        'On the occasion of World Heritage Week, this special quiz competition is being organised exclusively for students of Standards 5 to 9 in Brihanmumbai Municipal Corporation (BMC) schools. Join us as we explore the rich history of Mumbai and discover the stories behind its heritage. The last date to participate is 15 January 2027.',
         'The competition is designed to be inclusive. The learning videos are also available in Indian Sign Language (ISL), enabling people with hearing impairment to access the learning content and participate in the competition.',
       ],
       wantToParticipate: 'Want to Participate?',
@@ -39,7 +39,7 @@ const CONTENT = {
     },
     howItWorksTitle: 'How It Works',
     countdown: {
-      eyebrow: 'Closes 31 December 2026',
+      eyebrow: 'Closes 15 January 2027',
       title: 'Time Remaining',
       subtitle: 'Complete your heritage journey before the competition ends.',
       days: 'Days',
@@ -47,7 +47,7 @@ const CONTENT = {
       minutes: 'Mins',
       seconds: 'Secs',
       endedTitle: 'Competition Closed',
-      endedMessage: 'This programme ended on 31 December 2026.',
+      endedMessage: 'This programme ended on 15 January 2027.',
     },
     cards: [
       {
@@ -94,7 +94,7 @@ const CONTENT = {
       title: 'मुंबई का प्राचीन वास्तु वैभव – प्रश्नोत्तरी प्रतियोगिता',
       subtitle: 'मुंबई को जानें, उसके इतिहास से रूबरू हों और प्रतियोगिता में हिस्सा लें!',
       paragraphs: [
-        'विश्व धरोहर सप्ताह के अवसर पर बृहन्मुंबई महानगरपालिका (BMC) के कक्षा 5वीं से 9वीं तक के विद्यार्थियों के लिए यह विशेष प्रश्नोत्तरी प्रतियोगिता आयोजित की गई है। आइए, अपनी मुंबई के समृद्ध इतिहास को जानें और इस रोचक प्रतियोगिता में हिस्सा लें। प्रतियोगिता में भाग लेने की अंतिम तिथि 31 दिसंबर 2026 है।',
+        'विश्व धरोहर सप्ताह के अवसर पर बृहन्मुंबई महानगरपालिका (BMC) के कक्षा 5वीं से 9वीं तक के विद्यार्थियों के लिए यह विशेष प्रश्नोत्तरी प्रतियोगिता आयोजित की गई है। आइए, अपनी मुंबई के समृद्ध इतिहास को जानें और इस रोचक प्रतियोगिता में हिस्सा लें। प्रतियोगिता में भाग लेने की अंतिम तिथि 15 जनवरी 2027 है।',
         'इस प्रतियोगिता को समावेशी बनाने का विशेष ध्यान रखा गया है। सीखने के लिए उपलब्ध वीडियो भारतीय सांकेतिक भाषा (ISL) में भी दिए गए हैं, ताकि श्रवणबाधित व्यक्ति शैक्षणिक सामग्री को समझ सकें और प्रतियोगिता में भाग ले सकें।',
       ],
       wantToParticipate: 'भाग लेना चाहते हैं?',
@@ -103,7 +103,7 @@ const CONTENT = {
     },
     howItWorksTitle: 'प्रतियोगिता कैसे होगी?',
     countdown: {
-      eyebrow: 'समाप्ति 31 दिसंबर 2026',
+      eyebrow: 'समाप्ति 15 जनवरी 2027',
       title: 'शेष समय',
       subtitle: 'प्रतियोगिता समाप्त होने से पहले अपनी विरासत यात्रा पूरी करें।',
       days: 'दिन',
@@ -111,7 +111,7 @@ const CONTENT = {
       minutes: 'मिनट',
       seconds: 'सेकंड',
       endedTitle: 'प्रतियोगिता समाप्त',
-      endedMessage: 'यह कार्यक्रम 31 दिसंबर 2026 को समाप्त हो चुका है।',
+      endedMessage: 'यह कार्यक्रम 15 जनवरी 2027 को समाप्त हो चुका है।',
     },
     cards: [
       {
@@ -158,7 +158,7 @@ const CONTENT = {
       title: 'मुंबईतील प्राचीन वास्तु वैभव – प्रश्नमंजुषा स्पर्धा',
       subtitle: 'मुंबईला जाणून घ्या. तिचा इतिहास उलगडा. स्पर्धेत सहभागी व्हा!',
       paragraphs: [
-        'जागतिक वारसा सप्ताहानिमित्त बृहन्मुंबई महानगरपालिकेच्या (BMC) इयत्ता ५ वी ते ९ वीच्या विद्यार्थ्यांसाठी ही खास प्रश्नमंजुषा स्पर्धा आयोजित केली आहे. चला, आपल्या मुंबईचा समृद्ध इतिहास जाणून घेऊया आणि या रंजक स्पर्धेत सहभागी होऊया. स्पर्धेत सहभागी होण्याची अंतिम तारीख ३१ डिसेंबर २०२६ आहे.',
+        'जागतिक वारसा सप्ताहानिमित्त बृहन्मुंबई महानगरपालिकेच्या (BMC) इयत्ता ५ वी ते ९ वीच्या विद्यार्थ्यांसाठी ही खास प्रश्नमंजुषा स्पर्धा आयोजित केली आहे. चला, आपल्या मुंबईचा समृद्ध इतिहास जाणून घेऊया आणि या रंजक स्पर्धेत सहभागी होऊया. स्पर्धेत सहभागी होण्याची अंतिम तारीख १५ जानेवारी २०२७ आहे.',
         'ही स्पर्धा सर्वसमावेशक पद्धतीने आयोजित केली आहे. विद्यार्थ्यांना शिकण्यासाठीचे व्हिडिओ भारतीय सांकेतिक भाषेत (ISL) देखील उपलब्ध आहेत. त्यामुळे श्रवणदिव्यांग व्यक्तींनाही ही शैक्षणिक सामग्री समजून घेता येईल आणि स्पर्धेत सहभागी होता येईल.',
       ],
       wantToParticipate: 'सहभागी व्हायचे आहे?',
@@ -167,7 +167,7 @@ const CONTENT = {
     },
     howItWorksTitle: 'ही स्पर्धा कशी होणार?',
     countdown: {
-      eyebrow: 'समाप्ती ३१ डिसेंबर २०२६',
+      eyebrow: 'समाप्ती १५ जानेवारी २०२७',
       title: 'उरलेला वेळ',
       subtitle: 'स्पर्धा संपण्यापूर्वी तुमचा वारसा प्रवास पूर्ण करा.',
       days: 'दिवस',
@@ -175,7 +175,7 @@ const CONTENT = {
       minutes: 'मिनिटे',
       seconds: 'सेकंद',
       endedTitle: 'स्पर्धा संपली',
-      endedMessage: 'हा कार्यक्रम ३१ डिसेंबर २०२६ रोजी संपला आहे.',
+      endedMessage: 'हा कार्यक्रम १५ जानेवारी २०२७ रोजी संपला आहे.',
     },
     cards: [
       {

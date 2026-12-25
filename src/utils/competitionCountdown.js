@@ -1,5 +1,5 @@
-/** Competition closes end of day, 31 Dec 2026 (IST). */
-export const COMPETITION_ENDS_AT = new Date('2026-12-31T23:59:59+05:30')
+/** Competition closes end of day, 15 Jan 2027 (IST). */
+export const COMPETITION_ENDS_AT = new Date('2027-01-15T23:59:59+05:30')
 
 export function getRemaining(targetMs = COMPETITION_ENDS_AT.getTime()) {
   const diff = Math.max(0, targetMs - Date.now())

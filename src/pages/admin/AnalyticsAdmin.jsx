@@ -5,6 +5,7 @@ import {
   getAdminAnalyticsDashboard,
 } from '../../api/client'
 import { PageLoader } from '../../components/Loader'
+import StudentListExportModal from '../../components/StudentListExportModal'
 import { useToast } from '../../context/ToastContext'
 
 const PAGE_SIZE = 10
@@ -15,6 +16,7 @@ function AnalyticsAdmin() {
   const [loading, setLoading] = useState(true)
   const [refreshing, setRefreshing] = useState(false)
   const [exportingExcel, setExportingExcel] = useState(false)
+  const [listExportOpen, setListExportOpen] = useState(false)
   const [programId, setProgramId] = useState('')
   const [schoolSearchInput, setSchoolSearchInput] = useState('')
   const [schoolSearch, setSchoolSearch] = useState('')
@@ -149,6 +151,15 @@ function AnalyticsAdmin() {
           >
             Schools table
           </Link>
+          <button
+            type="button"
+            onClick={() => setListExportOpen(true)}
+            disabled={loading}
+            title="Download registered or participated students as Excel or CSV"
+            className="rounded-full border border-brand/30 bg-brand/5 px-4 py-2 text-sm font-semibold text-brand-deep transition hover:border-brand/50 hover:bg-brand/10 disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            Student lists
+          </button>
           <button
             type="button"
             disabled={loading || refreshing}
@@ -452,6 +463,8 @@ function AnalyticsAdmin() {
           </section>
         </>
       )}
+
+      <StudentListExportModal open={listExportOpen} onClose={() => setListExportOpen(false)} />
     </div>
   )
 }

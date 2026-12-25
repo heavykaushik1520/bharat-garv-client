@@ -3,6 +3,10 @@
   RewriteEngine On
   RewriteBase /
 
+  # Force HTTPS
+  RewriteCond %{HTTPS} off
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
   # Don't rewrite the entry file itself
   RewriteRule ^index\.html$ - [L]
 

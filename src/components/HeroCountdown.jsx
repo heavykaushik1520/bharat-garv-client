@@ -9,7 +9,7 @@ import {
 
 const LABELS = {
   en: {
-    closes: 'Ends 31 Dec',
+    closes: 'Ends 15 Jan',
     days: 'D',
     hours: 'H',
     minutes: 'M',
@@ -17,7 +17,7 @@ const LABELS = {
     participate: 'Participate',
   },
   hi: {
-    closes: 'समाप्ति 31 दिसं',
+    closes: 'समाप्ति 15 जन',
     days: 'दि',
     hours: 'घं',
     minutes: 'मि',
@@ -25,7 +25,7 @@ const LABELS = {
     participate: 'भाग लें',
   },
   mr: {
-    closes: 'समाप्ती ३१ डिसें',
+    closes: 'समाप्ती १५ जाने',
     days: 'दि',
     hours: 'ता',
     minutes: 'मि',
