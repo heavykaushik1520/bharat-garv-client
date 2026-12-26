@@ -409,7 +409,7 @@ export const UI_COPY = {
     programQuizLockedWatch:
       'आधी या विभागाचा पूर्ण व्हिडिओ पहा. त्यानंतर क्विझ उघडेल.',
     programQuizLockedHint: 'पूर्ण व्हिडिओ पाहेपर्यंत प्रश्न लपलेले राहतील.',
-    programNoQuestions: 'प्रश्न अॅडमीनने जोडल्यावर इथे दिसतील.',
+    programNoQuestions: 'प्रश्न ॲडमीनने जोडल्यावर इथे दिसतील.',
     programMandatoryHint: 'सबमिट करण्यापूर्वी सर्व प्रश्न अनिवार्य आहेत.',
     programReadyHint: 'सर्व उत्तरे निवडली. हा विभाग सबमिट करू शकता.',
     programSubmittedHint: 'विभाग सबमिट झाला. प्रत्येक प्रश्नाखाली प्रतिक्रिया पहा.',
@@ -540,9 +540,9 @@ export const UI_COPY = {
     pageTitleRules: 'स्पर्धा नियम',
     pageTitleForgotPassword: 'पासवर्ड विसरलात',
     pageTitleResetPassword: 'पासवर्ड रीसेट',
-    pageTitleAdminSignIn: 'अॅडमिन साइन इन',
-    pageTitleAdminForgotPassword: 'अॅडमिन पासवर्ड विसरलात',
-    pageTitleAdminResetPassword: 'अॅडमिन पासवर्ड रीसेट',
+    pageTitleAdminSignIn: 'ॲडमिन साइन इन',
+    pageTitleAdminForgotPassword: 'ॲडमिन पासवर्ड विसरलात',
+    pageTitleAdminResetPassword: 'ॲडमिन पासवर्ड रीसेट',
     pageTitleProgram: 'कार्यक्रम',
   },
 }
